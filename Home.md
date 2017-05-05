@@ -1,6 +1,11 @@
 ## Welcome to the MLND-Capstone wiki!
 
-Please see my original capstone proposal [here](https://github.com/mvirgo/MLND-Capstone-Proposal).
+### Lane Detection with Deep Learning
+In this project, I use a deep learning-based approach to improve upon lane detection. My final model uses a fully convolutional neural network to output an image of a predicted lane.
+
+Please see my final Capstone Project Report [here](MLND%20Capstone%20Project%20Report.pdf).
+
+Also, see my original capstone proposal [here](proposal.pdf).
 
 See an early version of the model detecting lane lines with perspective transformed images [here.](https://youtu.be/ZZAgcSqAU0I)
 An early version of my model trained *without* perspective transformed images, i.e. regular road images, can be seen [here!](https://www.youtube.com/watch?v=Vq0vlKdyXnI)
@@ -9,6 +14,7 @@ Lastly, with the finalized fully convolutional model, there are a couple additio
 
 An additional video can be seen at [this Dropbox link.](https://www.dropbox.com/s/18jia2x9pg42s4n/proj_reg_vid.mp4?dl=0)
 
+## Dataset
 You can download the full training set of images I used [here](https://www.dropbox.com/s/rrh8lrdclzlnxzv/full_CNN_train.p?dl=0) (**NOTE:** this is 468 MB!) and the full set of 'labels' (which are just the 'G' channel from an RGB image of a re-drawn lane with an extra dimension added to make use in Keras easier) [here](https://www.dropbox.com/s/ak850zqqfy6ily0/full_CNN_labels.p?dl=0) (157 MB). 
 
 ## Completed Steps
@@ -32,9 +38,7 @@ You can download the full training set of images I used [here](https://www.dropb
 * Made the file to re-draw the lanes based off the model's predictions. See `draw_detected_lanes.py`.
 * Compared the performance of my model to the previous CV-based one. The CNN is much more robust, and can work in a wider variety of situations - the Challenge video essentially failed completely with my CV-based model.
 * Compared the speed of the CNN vs. the CV model. The CNN model is nearly real-time, generating between 25-29 frames each second for a 30 fps video. This is significantly faster than the CV model, which only managed 4.5 fps generated. Note that this speed increase is dependent on GPU acceleration - without GPU, the speed is roughly 5.5 fps generated, which is still an improvement, but by much less.
-
-## Current Status
-I am finally getting to the wrap-up stage! I have now created a robust fully convolutional neural network which can detect lane lines in videos it has never seen before, and is faster than my previous pure computer vision-based model. I am working on cleaning up some files as well as on preparing the final project write-up.
+* Finalized the project report
 
 ## Image statistics
 * 21,054 total images gathered from 12 videos (a mix of different times of day, weather, traffic, and road curvatures)
@@ -51,7 +55,7 @@ I am finally getting to the wrap-up stage! I have now created a robust fully con
 * After checking histograms for each coefficient of each label for distribution, I created an additional 4,404 images using small rotations of the images outside the very center of the original distribution of images. This was done in three rounds of slowly moving outward from the center of the data (so those further out from the center of the distribution were done multiple times). 6,382 images existed at this point.
 * Finally, I added horizontal flips of each and every road image and its corresponding label, which doubled the total images. All in all, there were a total of 12,764 images for training.
 
-## Issues / Challenges so far
+## Issues / Challenges
 #### General
 * File ordering - using `glob.glob` does not pull in images in a natural counting fashion. I needed to add in an additional function (see Lines 13-16 in `load_road_images.py`) to get it to pull the images in normally. This is crucial to make sure the labelling is matched up with the same image later on so that it is easier for me to know which image is causing issues (especially in the `make_labels.py` file, which fails if it cannot detect the line).
 
@@ -75,9 +79,6 @@ The below issues often caused me to have to throw out the image:
 * The CV-based model can still fail at creating good labels, leading to large differences that have an out-sized effect on the neural network training (especially when using mean squared error compared to other loss types). Prior to finalizing the model I will use the `check_labels.py` file to go back and either fix the images or remove them so that training can be improved.
 * The CV-based model is bad with curved lines as any that fall off the side of the image cause the sliding windows to behave incorrectly. The sliding windows will begin only searching vertically in the image, and often will cross the other line than the original line detected, causing the polyfit to be way off. I updated `make_labels.py` to end the sliding windows at the side of the image to account for this.
 * The CV-based model I am using for initial labeling struggles when lines start under the car at some other angle than vertical - such as often happens with big curves. This leads the model to not start the detection until mid-way up the line, wherein in then tends to think the direction of the line is completely different than actual. Both the CV-based model and my images need to be fiddled with to improve this issue.
-
-## Upcoming
-* Complete final project write-up
 
 #### Minor potential improvements
 * The function `natural_key` is currently contained in both `load_road_images.py` and `make_labels.py`. This should be consolidated down (probably in a separate file; may also consolidate other helper functions within there).
