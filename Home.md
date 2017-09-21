@@ -18,6 +18,7 @@ An additional video can be seen at [this Dropbox link.](https://www.dropbox.com/
 You can download the full training set of images I used [here](https://www.dropbox.com/s/rrh8lrdclzlnxzv/full_CNN_train.p?dl=0) (**NOTE:** this is 468 MB!) and the full set of 'labels' (which are just the 'G' channel from an RGB image of a re-drawn lane with an extra dimension added to make use in Keras easier) [here](https://www.dropbox.com/s/ak850zqqfy6ily0/full_CNN_labels.p?dl=0) (157 MB). 
 
 ## Completed Steps
+**Note: see the ["early_steps" branch](https://github.com/mvirgo/MLND-Capstone/tree/early_steps) for many of the files discussed below.**
 * Obtaining driving video
 * Extracting images from video frames (see `load_videos.py`)
 * Manual processing of images to remove unclear / blurry images
